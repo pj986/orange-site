@@ -1,0 +1,56 @@
+<div class="layout">
+<canvas id="statsChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/js/admin.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+  <aside class="sidebar">
+    <h2>🟧 Orange Admin</h2>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Offres</a>
+      <a href="#">Messages</a>
+      <a href="#">Paramètres</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+
+    <header class="header">
+      <h1>Dashboard</h1>
+      <button id="toggleDark">🌙</button>
+    </header>
+
+    <section class="cards">
+
+      <div class="card stat">
+        <h3>📦 Offres</h3>
+        <p>24</p>
+      </div>
+
+      <div class="card stat">
+        <h3>📩 Messages</h3>
+        <p>12</p>
+      </div>
+
+      <div class="card stat">
+        <h3>👤 Clients</h3>
+        <p>58</p>
+      </div>
+
+    </section>
+
+    <section class="table">
+      <h2>Messages récents</h2>
+      <div class="table-container" id="messages"></div>
+    </section>
+
+  </main>
+  <div id="messages"></div>
+<button id="next">Suivant</button>
+
+Messages <span id="badge">0</span>
+<button id="menuToggle">☰</button>
+<aside id="sidebar" class="sidebar"></aside>
+
+</div>
