@@ -88,3 +88,26 @@ body {
   justify-content: center;
   align-items: center;
 }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+td, th {
+  padding: 10px;
+  border-bottom: 1px solid #333;
+}
+
+img {
+  width: 60px;
+  border-radius: 8px;
+}
+
+button {
+  margin: 5px;
+  padding: 5px 10px;
+  background: #FF6600;
+  color: white;
+  border: none;
+}

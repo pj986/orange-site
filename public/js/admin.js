@@ -68,3 +68,66 @@ fetch('/admin/api/unread-count')
 document.getElementById('menuToggle').onclick = () => {
   document.getElementById('sidebar').classList.toggle('active');
 };
+let page = 1;
+let search = '';
+
+function load() {
+
+  fetch(`/admin/api/offres?page=${page}&search=${search}`)
+  .then(res => res.json())
+  .then(data => {
+
+    document.getElementById('table').innerHTML = `
+      <table>
+        <tr>
+          <th>Image</th>
+          <th>Titre</th>
+          <th>Prix</th>
+          <th>Action</th>
+        </tr>
+
+        ${data.map(o => `
+          <tr>
+            <td><img src="/images/${o.image}"></td>
+            <td>${o.titre}</td>
+            <td>${o.prix}€</td>
+
+            <td>
+              <a href="/admin/offres/edit/${o.id}">✏️</a>
+
+              <button onclick="deleteOffer(${o.id})">❌</button>
+            </td>
+          </tr>
+        `).join('')}
+      </table>
+    `;
+  });
+}
+
+// DELETE CONFIRMATION
+function deleteOffer(id) {
+
+  if (confirm("Supprimer cette offre ?")) {
+    fetch(`/admin/offres/delete/${id}`, { method: 'POST' })
+      .then(() => load());
+  }
+}
+
+// SEARCH
+document.getElementById('search').addEventListener('input', e => {
+  search = e.target.value;
+  load();
+});
+
+// PAGINATION
+document.getElementById('next').onclick = () => {
+  page++;
+  load();
+};
+
+document.getElementById('prev').onclick = () => {
+  if (page > 1) page--;
+  load();
+};
+
+load();

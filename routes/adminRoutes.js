@@ -1,39 +1,25 @@
+const router = require('express').Router();
+const ctrl = require('../controllers/adminController');
+const multer = require('multer');
 
-router.get('/api/stats', (req, res) => {
-
-  db.query('SELECT COUNT(*) AS offres FROM offres', (err, o) => {
-    db.query('SELECT COUNT(*) AS messages FROM messages', (err, m) => {
-
-      res.json({
-        offres: o[0].offres,
-        messages: m[0].messages,
-        clients: 50 // fictif ou autre table
-      });
-
-    });
-  });
-
+const storage = multer.diskStorage({
+  destination: './public/images/',
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + '-' + file.originalname);
+  }
 });
-router.get('/api/messages', (req, res) => {
 
-  const page = req.query.page || 1;
-  const limit = 5;
-  const offset = (page - 1) * limit;
+const upload = multer({ storage });
 
-  db.query(
-    'SELECT * FROM messages LIMIT ? OFFSET ?',
-    [limit, offset],
-    (err, results) => res.json(results)
-  );
+// ROUTES
+router.get('/offres', ctrl.offersPage);
+router.post('/offres', upload.single('image'), ctrl.createOffer);
+router.post('/offres/delete/:id', ctrl.deleteOffer);
+router.get('/offres/edit/:id', ctrl.editOfferPage);
+router.post('/offres/edit/:id', upload.single('image'), ctrl.updateOffer);
+router.get('/logs', ctrl.logsPage);
 
-});
-router.get('/api/unread-count', (req, res) => {
+// API
+router.get('/api/offres', ctrl.getOffersAPI);
 
-  db.query(
-    'SELECT COUNT(*) AS total FROM messages WHERE is_read = 0',
-    (err, result) => {
-      res.json({ count: result[0].total });
-    }
-  );
-
-});
+module.exports = router;
